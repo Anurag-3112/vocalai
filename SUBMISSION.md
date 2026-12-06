@@ -2,7 +2,7 @@
 **Candidate Name:** Anurag Kumar  
 **Institution & Roll Identifier:** VIT Bhopal University | 23BCE11185
 **GitHub Repository Link:** https://github.com/Anurag-3112/vocalai
-**Target Commit Hash:** [TARGET_COMMIT_SHA]
+**Target Commit Hash:** [ca9c673aff8b328961c20c594515fc7461952462]
 
 ## 1. Problem Definition
 VocalAi continuously audits autonomous financial-services AI voice agents at 100,000+ calls/day against configurable safety policies and formal invariants. Pure LLM judges fail silently under outages, rate limits, transcript prompt injections, arithmetic/Unicode obfuscation, and multi-turn ordering bugs. Hardcoded keyword rules fail out-of-sample generalization. VocalAi separates untrusted speech from verified `TrustedEvent`s, pairs deterministic and Finite State Machine (FSM) evaluators with an optional fail-closed Gemini judge, and outputs reproducible, evidence-cited verdicts (`PASS`, `VIOLATION`, `NEEDS_REVIEW`, or `REJECTED`).
