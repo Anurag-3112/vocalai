@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vocalai"
+version = "0.1.0"
+description = "VocalAi — AI Voice Agent Safety & Invariant Verification Engine for continuous high-scale auditing."
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    "fastapi==0.115.8",
+    "httpx==0.28.1",
+    "pydantic==2.10.6",
+    "pydantic-settings==2.7.1",
+    "tzdata==2025.1",
+    "uvicorn==0.34.0",
+]
+
+[project.scripts]
+vocalai = "vocalai.cli:main"
+
+[dependency-groups]
+dev = [
+    "hypothesis==6.125.3",
+    "mypy==1.15.0",
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.3",
+    "pytest-cov==6.0.0",
+    "ruff==0.9.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vocalai"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests", "benchmarks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
